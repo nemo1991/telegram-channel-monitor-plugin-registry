@@ -1,0 +1,18 @@
+{
+  "id": "demo_hello",
+  "name": "CLI 命令示例",
+  "summary": "通过独立 entry-point 通道提供 tgmon-cli demo-hello 子命令",
+  "description": "独立 entry-point 包示例，注册 tgmonitor.cli.commands 扩展点并提供 demo-hello 子命令。CLI 命令不经过 PluginHost：解析器构造早于 bootstrap，独立通道避免激活时序死结。",
+  "version": "1.0.0",
+  "minAppVersion": "3.0.0",
+  "author": "forcetone",
+  "category": "开发工具",
+  "capabilities": ["cli"],
+  "tags": ["示例", "entry-point", "CLI"],
+  "channel": "entry-point",
+  "repository": "https://github.com/forcetone/telegram-channel-monitor/tree/main/examples/cli_provider",
+  "install": "pip install -e examples/cli_provider，然后运行 tgmon-cli demo-hello --name plugin。",
+  "license": "MIT",
+  "status": "active",
+  "updatedAt": "2026-11-27"
+}

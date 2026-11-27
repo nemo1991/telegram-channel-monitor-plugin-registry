@@ -1,0 +1,22 @@
+{
+  "name": "tgmonitor-plugin-registry",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "tgmonitor 插件登记处：静态 Git 驱动的插件市场与发布管理",
+  "scripts": {
+    "validate": "node scripts/validate-registry.mjs",
+    "sync:registry": "node scripts/build-registry.mjs",
+    "dev": "pnpm run sync:registry && vite",
+    "build": "pnpm run sync:registry && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.0",
+    "vite": "^6.0.0"
+  },
+  "packageManager": "pnpm@11.18.0"
+}

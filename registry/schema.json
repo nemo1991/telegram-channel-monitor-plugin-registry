@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tgmonitor:plugin-registry:schema",
+  "title": "tgmonitor 插件登记条目",
+  "description": "每个插件对应 registry/plugins/<id>.json 的一个本类型对象。发布管理页生成的数据与本 schema 一致。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "summary",
+    "description",
+    "version",
+    "minAppVersion",
+    "author",
+    "category",
+    "capabilities",
+    "tags",
+    "channel",
+    "repository",
+    "install",
+    "license",
+    "status",
+    "updatedAt"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{2,31}$" },
+    "name": { "type": "string", "minLength": 1 },
+    "summary": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)?$" },
+    "minAppVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "author": { "type": "string", "minLength": 1 },
+    "category": { "type": "string", "enum": ["开发工具", "界面增强", "数据导出", "自动化", "其他"] },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "enum": ["events", "export", "ui", "schedule", "cli"] }
+    },
+    "tags": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "channel": { "type": "string", "enum": ["local", "entry-point"] },
+    "repository": { "type": "string", "format": "uri" },
+    "install": { "type": "string", "minLength": 1 },
+    "license": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "enum": ["active", "draft", "deprecated"] },
+    "updatedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+  }
+}

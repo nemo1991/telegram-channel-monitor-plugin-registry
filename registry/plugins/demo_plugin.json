@@ -1,0 +1,18 @@
+{
+  "id": "demo_plugin",
+  "name": "示例插件",
+  "summary": "五类能力的端到端示例：事件、导出、界面、调度与两层生命周期",
+  "description": "本地目录通道的最小可运行示例。演示 manifest 声明、activate/deactivate 装配期生命周期、start/stop 运行期生命周期、demo-json 自定义导出格式、设置页插件页面与 demo-tick 周期任务。只通过窄门面 PluginContext 访问宿主能力，不接触 AppService、Telethon client 或 Qt 对象。",
+  "version": "1.0.0",
+  "minAppVersion": "3.0.0",
+  "author": "forcetone",
+  "category": "开发工具",
+  "capabilities": ["events", "export", "ui", "schedule"],
+  "tags": ["示例", "本地目录", "生命周期"],
+  "channel": "local",
+  "repository": "https://github.com/forcetone/telegram-channel-monitor/tree/main/examples/plugins/demo_plugin",
+  "install": "将 examples/plugins/demo_plugin/ 复制到 <用户数据目录>/plugins/demo_plugin/，再到「设置 → 账户 → 插件管理」启用。仅复制不会激活。",
+  "license": "MIT",
+  "status": "active",
+  "updatedAt": "2026-11-27"
+}
